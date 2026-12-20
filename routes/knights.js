@@ -2,11 +2,6 @@ var express = require('express')
 var router = express.Router()
 var Knight = require('../models/knight').Knight;
 
-/* GET knights listing. */
-router.get('/', function(req, res, next) {
-   res.send('Новый маршрутизатор, для маршрутов, начинающихся с knights');
-});
-
 /* Страница рыцарей */
 router.get("/:nick", async function(req, res, next) {
    var knights = await Knight.find({nick: req.params.nick});
